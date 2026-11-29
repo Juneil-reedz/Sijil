@@ -1,1 +1,1 @@
-- Feedback is now sent straight from the app to the developer
+- The top bar stays above the page when you scroll
