@@ -1,1 +1,1 @@
-- The first version of Sijil
+- Feedback is now sent straight from the app to the developer

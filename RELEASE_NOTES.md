@@ -1,8 +1,8 @@
-## Sijil 1.0.0
+## Sijil 1.0.1
 
-The first version of Sijil, the student information and enrollment system of Kulliyatud Dirasat Al Islamiyya.
+- Feedback is now sent straight from the app to the developer.
 
-**Download:** `Sijil_1.0.0_x64-setup.exe` (recommended) or the `.msi`.
+**Download:** `Sijil_1.0.1_x64-setup.exe` (recommended) or the `.msi`. If Sijil is already installed, it offers this update by itself.
 
-Sign in with **admin** / **admin123**, then change the password in School setup → Admin account.
+First sign-in: **admin** / **admin123**, then change the password in School setup → Admin account.
 To try it with sample data: School setup → Backups → Load sample data.
