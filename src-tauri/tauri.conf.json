@@ -1,0 +1,53 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Sijil",
+  "version": "1.0.0",
+  "identifier": "com.kulliyatud.sijil",
+  "build": {
+    "frontendDist": "../dist",
+    "devUrl": "http://localhost:5173",
+    "beforeDevCommand": "npm run dev",
+    "beforeBuildCommand": "npm run build"
+  },
+  "app": {
+    "withGlobalTauri": false,
+    "windows": [
+      {
+        "label": "main",
+        "title": "Sijil · Kulliyatud Dirasat Al Islamiyya",
+        "width": 1400,
+        "height": 900,
+        "minWidth": 900,
+        "minHeight": 620,
+        "center": true,
+        "maximized": true,
+        "backgroundColor": "#012a47"
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; script-src 'self'; connect-src 'self' ipc: http://ipc.localhost https://api.web3forms.com"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis", "msi"],
+    "publisher": "Fatima Reedzqha Asaad",
+    "copyright": "© Kulliyatud Dirasat Al Islamiyya",
+    "category": "Education",
+    "shortDescription": "Student information and enrollment system",
+    "longDescription": "Sijil keeps student records, enrollment, class schedules, payments and grades for Kulliyatud Dirasat Al Islamiyya on this computer. Works offline.",
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
+    "windows": {
+      "nsis": { "installMode": "currentUser", "displayLanguageSelector": false },
+      "webviewInstallMode": { "type": "downloadBootstrapper" }
+    },
+    "createUpdaterArtifacts": true
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDJBRjQ2Rjg1OEJGQjlGQjEKUldTeG4vdUxoVy8wS2k3eUNFcDR4M2Q5Z2p1N1Vna2N1MHhXNVFkOTFFeHRCVDlyb2pVcDl4VjMK",
+      "endpoints": ["https://github.com/Juneil-reedz/Sijil/releases/latest/download/latest.json"],
+      "windows": { "installMode": "passive" }
+    }
+  }
+}

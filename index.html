@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sijil</title>
+<script>try{if(localStorage.getItem("sijil-theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}</script>
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="side">
+    <div class="brand"><div class="logo"><img class="logoimg" alt="Seal of Kulliyatud Dirasat Al Islamiyya"></div><div><b>Sijil</b><small id="brandschool">Kulliyatud Dirasat<br>Al Islamiyya</small></div></div>
+    <nav class="nav" id="nav"></nav>
+    <div class="sidefoot">
+      <a class="navb" href="#about" id="aboutlink" title="About Sijil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>About</span></a>
+      <button class="navb" data-act="feedback" title="Send feedback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg><span>Send feedback</span></button>
+      <div class="ver" id="ver">Sijil</div>
+    </div>
+  </aside>
+  <div class="main">
+    <header class="top">
+      <div class="grow"><span id="topschool">Kulliyatud Dirasat Al Islamiyya</span><div class="small mute" style="font-weight:500" id="topsub"></div></div>
+      <button class="chip upd" id="updpill" data-act="update" hidden>Update</button>
+      <span class="chip" id="termchip" hidden></span>
+      <button class="icb" data-act="theme" id="themebtn" aria-label="Switch theme"></button>
+      <div class="acct"><button id="acctbtn" data-act="acct" aria-haspopup="true"><div class="av" id="av">A</div><div class="who hide-sm" id="whotext"></div></button><div class="menu" id="menu"></div></div>
+    </header>
+    <main class="page" id="page"></main>
+  </div>
+</div>
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+<div id="toasts" aria-live="polite"></div>
+<div id="loadbar"></div>
+<div id="printarea"></div>
+<div class="gate" id="splash"><div class="splash">
+  <div class="bis" lang="ar">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
+  <div class="ringwrap"><svg class="ring" viewBox="0 0 220 220" aria-hidden="true"><g fill="none" stroke="#bea741" stroke-width="1.6" opacity=".9"><rect x="40" y="40" width="140" height="140"/><rect x="40" y="40" width="140" height="140" transform="rotate(45 110 110)"/></g><circle cx="110" cy="110" r="106" fill="none" stroke="#bea741" stroke-opacity=".35" stroke-dasharray="2 7"/></svg><div class="seal"><img class="logoimg" alt=""></div></div>
+  <h1>Sijil</h1><div class="ar" lang="ar">سجل</div>
+  <div class="sch">Kulliyatud Dirasat Al Islamiyya · Student Information &amp; Enrollment System</div>
+  <div class="prog"><i id="splashbar"></i></div><div class="st" id="splashst">Starting…</div>
+</div></div>
+<div class="gate hide" id="signin">
+  <div class="sbrand"><div class="bis" lang="ar">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div><div class="seal"><img class="logoimg" alt=""></div><h2 id="sschool">Kulliyatud Dirasat Al Islamiyya</h2><div style="font:700 20px Amiri,serif;color:#e6cf7d" lang="ar" id="sschoolar">كلية الدراسات الإسلامية</div><p>Student information and enrollment for the Registrar's Office and the Cashier. Works offline; records stay on this computer.</p></div>
+  <div class="sform"><div class="tools"><button class="icb" data-act="theme" aria-label="Switch theme" id="themebtn2"></button></div>
+   <form id="loginform" novalidate>
+    <div><h1><span id="ornslot"></span>Sign in to Sijil</h1><p class="mute" style="margin-top:8px">Sign in with the administrator account.</p></div>
+    <label>Username<input id="lu" autocomplete="username" autocapitalize="off" spellcheck="false"></label>
+    <label>Password<div class="pw"><input id="lp" type="password" autocomplete="current-password"><button type="button" data-act="peek">Show</button></div></label>
+    <div class="field-err" id="lerr" hidden></div>
+    <button class="btn pri" id="lbtn" type="submit" style="min-height:50px;font-size:16.5px">Sign in</button>
+    <p class="note">Forgot the password? It can be changed in School setup → Admin account after signing in.</p>
+   </form></div>
+</div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
