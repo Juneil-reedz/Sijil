@@ -161,7 +161,7 @@ function pickStudent(id) {
 const V = {};
 const head = (t, p, right = "") => `<div class="head"><div><h1>${ORN}${t}</h1>${p ? `<p>${p}</p>` : ""}</div>${right}</div>`;
 const sealImg = () => `<div class="seal"><img src="${logoUrl}" alt=""></div>`;
-const needTerm = () => `<div class="card empty-state">${sealImg()}<h2>Set up the semester first</h2><p>Add a school year and semester, then programs, subjects and classes. Or load sample data to try Sijil out.</p><div class="row" style="justify-content:center"><a class="btn pri" href="#school" data-act="schooltab" data-tab="years">Add a school year</a><button class="btn line" data-act="sample">Load sample data</button></div></div>`;
+const needTerm = () => `<div class="card empty-state">${sealImg()}<h2>Set up the semester first</h2><p>Add a school year and semester, then programs, subjects and classes.</p><div class="row" style="justify-content:center"><a class="btn pri" href="#school" data-act="schooltab" data-tab="years">Add a school year</a></div></div>`;
 
 V.dashboard = async () => {
   const d = await call("dashboard");
@@ -410,8 +410,7 @@ V.school = async () => {
   if (t === "backups") {
     const list = await call("list_backups");
     body = `<div class="card"><div class="row between"><div><h2>Backups</h2><p class="mute" style="margin-top:6px">A copy is saved automatically on the first start each day (the newest 30 are kept). Everything stays on this computer.</p></div><div class="row"><button class="btn" data-act="openfolder" data-which="backups">${icon("folder")} Open folder</button><button class="btn pri" data-act="backup">Back up now</button></div></div>
-    <div class="list" style="margin-top:16px">${list.map((b) => `<div class="row between" style="padding:12px 0"><span>${esc(b.name)} <span class="mute small">${(b.size / 1024).toFixed(0)} KB</span></span><button class="btn sm" data-act="restore" data-name="${esc(b.name)}">Restore</button></div>`).join("") || '<p class="mute" style="padding:12px 0">No backups yet.</p>'}</div></div>
-    <div class="card"><h2>Sample data</h2><p class="mute" style="margin-top:6px">Fill an empty database with sample programs, subjects, classes, students and grades, to try Sijil before entering real records.</p><div class="row" style="margin-top:14px"><button class="btn line" data-act="sample">Load sample data</button></div></div>`;
+    <div class="list" style="margin-top:16px">${list.map((b) => `<div class="row between" style="padding:12px 0"><span>${esc(b.name)} <span class="mute small">${(b.size / 1024).toFixed(0)} KB</span></span><button class="btn sm" data-act="restore" data-name="${esc(b.name)}">Restore</button></div>`).join("") || '<p class="mute" style="padding:12px 0">No backups yet.</p>'}</div></div>`;
   }
   return head("School setup", "Settings, school years, programs, subjects, fees and the admin account.") + `<div class="tabs">${SCTABS.map((x) => `<button data-sctab="${x[0]}" class="${t === x[0] ? "on" : ""}">${x[1]}</button>`).join("")}</div>` + body;
 };
@@ -721,7 +720,6 @@ async function action(act, t, d, e) {
     }
     case "backup": return busy(t, "Backing up", async () => { const n = await call("backup_now"); await refresh(); notify("ok", "Backup saved", n); });
     case "restore": return confirmBox(`Restore ${d.name}?`, "Everything in Sijil goes back to how it was in that backup. What you have now is saved as a new backup first, so you can undo this.", "Restore", async () => { const r = await call("restore_backup", { name: d.name }); await loadRef(); await refresh(); notify("ok", "Backup restored", `Your previous data was kept as ${r.savedAs}.`, 7000); }, true);
-    case "sample": return confirmBox("Load sample data?", "Adds sample programs, subjects, classes, 18 students and their grades. This only works while there are no students yet.", "Load sample data", async () => { const r = await call("load_sample"); await loadRef(); await render(); notify("ok", "Sample data added", `${r.students} students and classes for ${r.term}. Try enrolling someone!`, 6000); });
   }
 }
 function exported(r, what) {

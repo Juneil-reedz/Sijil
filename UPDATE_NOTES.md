@@ -1,1 +1,1 @@
-- The top bar stays above the page when you scroll
+- Removed "Load sample data"; Sijil is ready for real records

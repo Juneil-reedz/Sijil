@@ -1,6 +1,6 @@
 [package]
 name = "sijil"
-version = "1.0.2"
+version = "1.0.3"
 description = "Sijil: student information and enrollment system of Kulliyatud Dirasat Al Islamiyya"
 authors = ["Fatima Reedzqha Asaad"]
 edition = "2021"

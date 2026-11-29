@@ -16,7 +16,7 @@ await p.waitForSelector("#signin:not(.hide)", { timeout: 10000 });
 await step("wrong password", async () => { await p.fill("#lu", "admin"); await p.fill("#lp", "nope"); await p.click("#lbtn"); await p.waitForSelector("#lerr:not([hidden])"); });
 await step("sign in", async () => { await p.fill("#lp", "admin123"); await p.click("#lbtn"); await p.waitForSelector("#signin.hide"); await p.waitForTimeout(800); });
 await shot("01-empty-dashboard");
-await step("load sample", async () => { await p.click("[data-act=sample]"); await p.click("#cfok"); await p.waitForSelector(".kpi", { timeout: 8000 }); await p.waitForTimeout(500); });
+await step("load sample (dev bridge only)", async () => { await p.evaluate(() => fetch("/api", { method: "POST", body: JSON.stringify({ cmd: "load_sample", args: {} }) })); await p.reload(); await p.waitForSelector("#signin:not(.hide)"); await p.fill("#lu", "admin"); await p.fill("#lp", "admin123"); await p.click("#lbtn"); await p.waitForSelector(".kpi", { timeout: 8000 }); });
 await shot("02-dashboard");
 await step("find student by ID", async () => { await p.goto(URL + "#enroll"); await p.waitForSelector("#esq"); await p.click("#esq"); await p.keyboard.type("2026-01040"); await p.waitForSelector(".esr"); await p.keyboard.press("Enter"); await p.waitForSelector(".offer"); await p.waitForTimeout(400); });
 await shot("03-enroll");

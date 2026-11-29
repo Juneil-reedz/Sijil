@@ -9,7 +9,6 @@ Sijil is an offline Windows desktop app for the Registrar's Office and the Cashi
 Get the newest installer from [Releases](../../releases/latest): `Sijil_x.y.z_x64-setup.exe` (recommended) or the `.msi`.
 
 First sign-in: **admin** / **admin123**. Change it right away in **School setup → Admin account**.
-To try Sijil with sample data: **School setup → Backups → Load sample data** (only on an empty database).
 
 ## What it does
 

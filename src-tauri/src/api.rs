@@ -138,6 +138,8 @@ pub fn dispatch(state: &AppState, cmd: &str, args: &Value) -> Res<Value> {
 
         "dashboard" => reports::dashboard(c),
         "export_grades" => reports::export_grades(c, p, &a),
+        // Sample data only exists in the development bridge, for testing.
+        #[cfg(feature = "devbridge")]
         "load_sample" => reports::load_sample(c, u),
 
         "backup_now" => backup::now(c, &p.backups).map(Value::from),
